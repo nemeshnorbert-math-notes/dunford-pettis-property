@@ -1,402 +1,459 @@
-%\title{The Dunford-Pettis property}
-\documentclass[12pt]{article}
-\usepackage[left=2cm, right=2cm, top=2cm, bottom=2cm,
-    bindingoffset=0cm]{geometry}
-\usepackage{amssymb,amsmath}
-\usepackage[utf8]{inputenc}
-\usepackage{mathrsfs}
-\usepackage[colorlinks=true, urlcolor=blue, linkcolor=blue, citecolor=blue,
-    pdfborder={0 0 0}]{hyperref}
-\usepackage{enumitem}
-
-\hypersetup{frenchlinks=true}
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
 
 \newtheorem{theorem}{Theorem}[section]
-\newtheorem{lemma}[theorem]{Lemma}
 \newtheorem{proposition}[theorem]{Proposition}
-\newtheorem{remark}[theorem]{Remark}
-\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
 \newtheorem{definition}[theorem]{Definition}
 \newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
 
-\newenvironment{proof}{\par $\triangleleft$}{$\triangleright$}
+\newcommand{\DPP}{\mathrm{(DPP)}}
+\newcommand{\norm}[1]{\lVert#1\rVert}
+\newcommand{\abs}[1]{\lvert#1\rvert}
+\newcommand{\B}{\mathcal{B}}
+\newcommand{\K}{\mathcal{K}}
+\newcommand{\W}{\mathcal{W}}
+\newcommand{\CC}{\mathcal{CC}}
+\newcommand{\ind}{\mathbf{1}}
+\hypersetup{pdftitle={The Dunford-Pettis property},pdfauthor={N. T. Nemesh}}
+\renewcommand{\theenumi}{\roman{enumi}}
+\renewcommand{\labelenumi}{\textup{(\theenumi)}}{\raggedbottom}
 
-\pagestyle{plain}
+\title{The Dunford-Pettis property}
+\author{N. T. Nemesh}
+\date{}
 
 \begin{document}
-
-\begin{center}
-
-    \Large \textbf{The Dunford-Pettis property}\\[0.5cm]
-    \small {Nemesh N. T.}\\[0.5cm]
-
-\end{center}
-
+\maketitle
 \begin{abstract}
-    This is a short note on the Dunford-Pettis property was written for
-    self-educational purposes and future reference. A few additional subjects
-    are discussed to give a firm introduction.
+    These notes collect the weak compactness results needed to study the
+    Dunford-Pettis property. The main tool is a criterion in terms of weakly null
+    sequences in a Banach space and its dual. We use it to prove permanence
+    properties and to explain the classical examples \(C(K)\) and \(L_1\).
 \end{abstract}
 
-\section{Weak topologies}
+\section{Weak topologies and weak compactness}
 
-\begin{definition} Let $X$ be a Banach space, then the weakest topology making
-    all functionals in $X^*$ continuous is called the weak topology.
+Throughout, Banach spaces are complex, \(B_X\) denotes the closed unit ball of
+\(X\), and \(\iota_X:X\to X^{**}\) is the canonical embedding,
+\(\iota_X(x)(f)=f(x)\).
 
-    If $X$ is a Banach space, then the weak${}^*$ topology on $X^*$ is the
-    weakest topology making all functionals
-    $\iota_X(x):X^*\to\mathbb{C}:f\mapsto f(x)$ continuous.
+\begin{definition}
+    The \emph{weak topology} \(\sigma(X,X^*)\) on \(X\) is the coarsest topology
+    making every \(f\in X^*\) continuous. The \emph{weak-star topology}
+    \(\sigma(X^*,X)\) on \(X^*\) is the coarsest topology making every evaluation
+    \(f\mapsto f(x)\), \(x\in X\), continuous. A sequence converging to zero in
+    one of these topologies is called \emph{weakly null} or \emph{weak-star null},
+    respectively.
 \end{definition}
 
-The sequences that converge in $\langle$ weak / weak${}^*$ $\rangle$ topology to
-$0$ we shall call $\langle$ weakly null / weakly${}^*$ null $\rangle$. A subset
-$A$ in $\langle$ $X$ / $X^*$ $\rangle$ is called $\langle$ weakly / weakly${}^*$
-$\rangle$ bounded if $\langle$ for all $f\in X^*$ the set $\{f(x):x\in A\}$ /
-for all $x\in X$ the set $\{f(x):f\in A\}$ $\rangle$ is bounded in $\mathbb{C}$.
+Weak boundedness means boundedness under each \(f\in X^*\). Weak-star
+boundedness in \(X^*\) means boundedness under each evaluation at \(x\in X\).
+Both notions are equivalent to norm boundedness, by the uniform boundedness
+principle (applied to \(\iota_X(X)\subset X^{**}\) in the weak case).
+The norm and weak closures of a convex subset of \(X\) coincide by
+Hahn-Banach separation.
 
-We shall list the following well known properties of weak topologies. Let $X$ be
-a Banach space.
+If \(X\) is infinite-dimensional, every nonempty weakly open set contains a
+translate of the common kernel of finitely many functionals and is therefore
+norm unbounded. The weak topology on all of \(X\) is metrizable only in finite
+dimension: a countable local base would give a countable family of functionals
+whose linear span is all of \(X^*\). Indeed, each member of the base may be
+taken to be a basic weak neighborhood; if such a neighborhood lies in
+\( \{x:\abs{f(x)}<1\} \), its defining functionals have a common kernel contained
+in \(\ker f\). An infinite-dimensional Banach space \(X^*\) cannot be a
+countable union of finite-dimensional subspaces, by Baire's theorem
 
-\begin{enumerate}[label = (\roman*)]
+\begin{remark}[Metrizability on bounded sets]
+    If \(X\) is separable, the \emph{weak-star} topology is metrizable on bounded
+    subsets of \(X^*\). If \(X^*\) is norm separable, the \emph{weak} topology is
+    metrizable on bounded subsets of \(X\). These assertions follow by using a
+    countable norm-dense family of test vectors or test functionals, respectively,
+    and approximating uniformly on bounded sets. Separability of \(X\) alone
+    does not suffice for the second assertion: a countable weak neighborhood
+    base at zero in \(B_{\ell_1}\) would yield a sequence of unit vectors weakly
+    converging to zero, by choosing one vector in the common kernel of the
+    finitely many tests at each stage of a decreasing base. This contradicts
+    the Schur property of \(\ell_1\).
+\end{remark}
 
-    \item A subset $A$ of $X$ is weakly bounded iff it is norm bounded
-              [\cite{FabHabBanSpTh}, theorem 3.88].
+Banach-Alaoglu gives weak-star compactness of \( B_{X^*} \), and Goldstine's
+theorem gives weak-star density of \(\iota_X(B_X)\) in \(B_{X^{**}}\).
+In general weak-star compactness does not imply weak-star sequential
+compactness. In \( B_{{(\ell_\infty)}^*} \), the coordinate evaluations have no
+weak-star convergent subsequence: for any candidate subsequence, a bounded
+scalar sequence can be chosen to alternate between \(0\) and \(1\) on its
+indices.
 
-    \item If $X$ is infinite dimensional, then every non empty weakly open
-          subset of $X$ is unbounded [\cite{FabHabBanSpTh}, proposition 3.89].
+\begin{definition}
+    A subset of \(X\) is \emph{weakly compact} if it is compact in the weak
+    topology. It is \emph{relatively weakly compact} if its closure in that
+    topology is compact.
+\end{definition}
 
-    \item If the weak topology of $X$ is metriazable, then $X$ is finite
-          dimensional.
+Weakly compact sets are norm closed and bounded. The ball \(B_X\) is weakly
+compact if and only if \(X\) is reflexive. In particular, bounded subsets of a
+reflexive space are relatively weakly compact. For these results and the
+duality theorems above, see~\cite[Chapter 3]{Fabian}.
 
-    \item if $A$ is a convex subset in $X$, then the norm and the weak closure
-          of $A$ coincide [\cite{FabHabBanSpTh}, theorem 3.45].
-
-\end{enumerate}
-
-Now we shall say a few words on weak${}^*$ topologies. Let $X$ be a Banach
-space.
-
-\begin{enumerate}[label = (\roman*)]
-
-    \item $B_{X^*}$ is weak${}^*$ compact [\cite{FabHabBanSpTh}, theorem 3.37]
-
-    \item $B_X$ is weak${}^*$ dense in $B_{X^{**}}$ [\cite{FabHabBanSpTh},
-                  theorem 3.96]
-
-\end{enumerate}
-
-We proceed to discussion of weak compactness in Banach spaces. A subset $A$ of
-$X$ is called $\langle$ weakly / relatively weakly $\rangle$ compact if
-$\langle$ $A$ / the weak closure of $A$ $\rangle$ is compact in the weak
-topology of $X$.
-
-Again we list basic properties of weakly compact sets. Let $X$ be a Banach
-space.
-
-\begin{enumerate}[label = (\roman*)]
-
-    \item Any weakly compact set in $X$ is norm closed and norm bounded;
-
-    \item $B_X$ is weakly compact iff $X$ is reflexive [\cite{FabHabBanSpTh},
-                  theorem 3.111];
-
-    \item if $X$ is reflexive, then any bounded set is relatively weakly compact;
-
-    \item if $X$ is reflexive, then for any bounded linear operator $T:X\to Y$
-          the set $T(B_X)$ is weakly compact.
-
-\end{enumerate}
-
-\begin{definition} Let $A$ be a subset of a topological space $M$, then $A$ is
-    called
-
-    \begin{enumerate}[label = (\roman*)]
-        \item $\langle$ sequentially / relatively sequentially $\rangle$ compact
-              if every sequence in $A$ has a subsequence convergent to a point
-              $\langle$ in $A$ / in $M$ $\rangle$.
-
-        \item $\langle$ countably / relatively countably $\rangle$ compact if
-              every sequence in $A$ has a subnet convergent to a point $\langle$
-              in $A$ / in $M$ $\rangle$.
+\begin{theorem}[Eberlein--\v{S}mulian]\label{thm:es}
+    For a subset \(A\) of a Banach space \(X\), the following are equivalent:
+    \begin{enumerate}
+        \item \(A\) is relatively weakly compact;
+        \item every sequence in \(A\) has a weakly convergent subsequence with limit in \(X\);
+        \item every sequence in \(A\) has a weak cluster point in \(X\).
     \end{enumerate}
+    For the non-relative versions, replace relative weak compactness by weak
+    compactness and require the limits and cluster points to lie in \(A\).
+\end{theorem}
+Here a cluster point of a sequence is one for which each neighborhood meets
+every tail of the sequence. See~\cite[Theorem 1.6.3]{AlbiacKalton}.
+
+\subsection{Two weak compactness criteria}
+
+\begin{definition}
+    A family \(A\subset L_1(\Omega,\mu)\) is \emph{equi-integrable} if, for every
+    \(\varepsilon>0\), there is a \(\delta>0\) such that
+    \(\sup_{f\in A}\int_E\abs{f}\,d\mu<\varepsilon \) whenever \(E\) is measurable
+    and \(\mu(E)<\delta \).
 \end{definition}
 
-Countable compactness is implied by both compactness and sequential compactness.
-If $M$ is metriazable, then all three concepts coincide, but the converse is not
-true. For example $B_{\ell_\infty^*}$ with weak${}^*$ topology is compact by
-Banach-Alaoglu theorem, but not sequentially weak${}^*$ compact, because the
-sequence of functionals $e_n^*:\ell_\infty\to\mathbb{C}:x\mapsto x(n)$ has no
-convergent subsequence. Though weak topology of Banach space is not metriazable
-in general its bounded subsets behave much like they are metriazable. They
-indeed metriazable if $X$ is separable.
-
-\begin{theorem}[Eberlein-Smulian] Let $A$ be a subset of a Banach space $X$. The
-    following are equivalent
-    \begin{enumerate}[label = (\roman*)]
-        \item $A$ is $\langle$ weakly / relatively weakly $\rangle$ compact
-        \item $A$ is $\langle$ weakly / relatively weakly $\rangle$ sequentially
-              compact
-        \item $A$ is $\langle$ weakly / relatively weakly $\rangle$ countably
-              compact
-    \end{enumerate}
+\begin{theorem}[Dunford-Pettis]\label{thm:dp-criterion}
+    On a finite measure space, a norm-bounded subset of \(L_1(\Omega,\mu)\) is
+    relatively weakly compact if and only if it is equi-integrable.
 \end{theorem}
-\begin{proof} See [\cite{KalAlbTopicsBanSpTh}, theorem 1.6.3]
-\end{proof}
+See~\cite[Section 5.2]{AlbiacKalton} and the original paper~\cite{DunfordPettis}.
+The finite-measure hypothesis matters for this formulation: on
+\(\mathbb N\) with counting measure the unit vectors are equi-integrable,
+but they have no weakly convergent subsequence in \(\ell_1\).
 
-Here are some examples of characterization of relatively weakly compact subsets:
+For compact Hausdorff \(K\), let \(M(K)={C(K)}^*\) denote the Banach space
+of finite regular complex Borel measures, with the total variation norm.
 
-\begin{definition} A subset of $A$ of a Banach space $L_1(\Omega,\mu)$ is called
-    equi-integrable if for any $\varepsilon>0$ there exists a $\delta>0$ such
-    that for any measurable subset $E$ of $\Omega$ with $\mu(E)<\delta$ and any
-    $f\in A$ holds
-    $$
-        \int_E |f(\omega)|d\mu(\omega)<\varepsilon
-    $$
+\begin{definition}
+    A family \(A\subset M(K)\) is \emph{uniformly regular} if, for every open
+    \(U\subset K\) and every \(\varepsilon>0\), there is a compact
+    \(H\subset U\) with \(\sup_{\nu\in A}\abs{\nu}(U\setminus H)<\varepsilon \).
 \end{definition}
 
-\begin{theorem}[Dunford, Pettis] A bounded subset $A$ of $L_1(\Omega,\mu)$ is
-    relatively weakly compact iff it is equi-integrable.
+\begin{theorem}[Grothendieck]
+    A norm-bounded subset of \(M(K)\) is relatively weakly compact if and only
+    if it is uniformly regular.
 \end{theorem}
-\begin{proof} See [\cite{KalAlbTopicsBanSpTh}, 5.2.9].
-\end{proof}
-
-By $M(K)$ we denote the Banach space of complex Borel regular measures on a
-Hausdorff compact $K$.
-
-\begin{definition} A subset $A$ of a Banach space $M(K)$ is said to be uniformly
-    regular if for any open subset $U$ in $K$ and any $\varepsilon>0$, there is
-    a compact set $H$ in $U$ such that $\sup_{\mu\in A}|\mu|(U\setminus
-        H)<\varepsilon$.
-\end{definition}
-
-\begin{theorem}[Grothendieck] A bounded subset $A$ of $M(K)$ is relatively
-    weakly compact iff it is uniformly regular.
-\end{theorem}
-\begin{proof} See [\cite{KalAlbTopicsBanSpTh}, 5.3.2]
-\end{proof}
+See~\cite[Section 5.3]{AlbiacKalton} and~\cite{Grothendieck}.
 
 \section{Classes of bounded linear operators}
 
-Note: by $\mathcal{B}(X,Y)$ we denote the Banach space of all bounded linear
-operators between Banach spaces $X$ and $Y$.
+Write \(\B(X,Y)\) for the space of bounded linear operators between
+Banach spaces \(X\) and \(Y\), with the operator norm.
 
-\begin{definition} A bounded linear operator $T:X\to Y$ between Banach space $X$
-    and $Y$ is called
-    \begin{enumerate}[label = (\roman*)]
-        \item compact if $T(B_X)$ is relatively compact in $Y$
-
-        \item weakly compact if $T(B_X)$ is relatively weakly compact in $Y$
-
-        \item completely continuous if $T(W)$ is compact in $Y$ for any weakly
-              compact subset $W$ of $X$
+\begin{definition}
+    An operator \(T\in\B(X,Y)\) is
+    \begin{enumerate}
+        \item \emph{compact} if \(T(B_X)\) is relatively norm compact;
+        \item \emph{weakly compact} if \(T(B_X)\) is relatively weakly compact;
+        \item \emph{completely continuous} if \(T(W)\) is norm compact for every
+              weakly compact set \(W\subset X\).
     \end{enumerate}
-
-    By $\langle$ $\mathcal{K}(X,Y)$ / $\mathcal{W}(X,Y)$ / $\mathcal{CC}(X,Y)$
-    $\rangle$ we denote the Banach space of $\langle$ compact / weakly compact /
-    completely continuous $\rangle$ operators.
+    We denote the corresponding operator spaces by
+    \(\K(X,Y)\), \(\W(X,Y)\), and \(\CC(X,Y)\).
 \end{definition}
 
-\begin{proposition} A bounded linear operator is completely continuous iff it is
-    weak-to-norm sequentially  continuous.
+\begin{proposition}
+    An operator \(T\in\B(X,Y)\) is completely continuous if and only if
+    \(\norm{Tx_n}\to 0\) for every weakly null sequence \((x_n)\) in \(X\).
 \end{proposition}
-\begin{proof} See [\cite{KalAlbTopicsBanSpTh}, 5.4.2].
+\begin{proof}
+    If \(T\) is completely continuous and \(x_n\to 0\) weakly, then
+    \( \{0\}\cup \{x_n:n\geq 1\} \) is weakly compact. Its image is norm compact,
+    and every norm-convergent subsequence of \((Tx_n)\) has limit zero because
+    \(Tx_n\to 0\) weakly. Hence \(\norm{Tx_n}\to 0\).
+
+    Conversely, take a sequence \((Tx_n)\) with \(x_n\in W\), where \(W\) is
+    weakly compact. By Theorem~\ref{thm:es}, a subsequence of \((x_n)\) converges
+    weakly to some \(x\in W\). Applying the hypothesis to the differences from
+    \(x\) gives norm convergence of the image subsequence to \(Tx\in T(W)\).
+    Thus \(T(W)\) is norm compact.
 \end{proof}
 
-Just for comparison we mention the following fact
+There are isometric inclusions
+\[
+    \K(X,Y)\subseteq \W(X,Y)\subseteq \B(X,Y),
+    \qquad
+    \K(X,Y)\subseteq \CC(X,Y)\subseteq \B(X,Y).
+\]
+For the last nontrivial inclusion, a weakly null sequence is bounded;
+its image under a compact operator is relatively norm compact and has
+no possible norm subsequential limit other than zero.
 
-\begin{proposition} Let $X$ and $Y$ be two Banach spaces. Then
+For comparison, a linear map between Banach spaces is bounded if and only
+if it is weak-to-weak continuous. Boundedness gives the continuity by
+composition with dual functionals; the converse follows from the closed
+graph theorem, since norm convergence implies weak convergence. The adjoint
+of a bounded operator is weak-star-to-weak-star continuous. Conversely,
+if \(S:Y^*\to X^*\) is linear and weak-star-to-weak-star continuous, then
+\(y^*\mapsto (Sy^*)(x)\) is evaluation at a unique \(Tx\in Y\) for each
+\(x\in X\). This defines a linear \(T:X\to Y\) with \(y^*\circ T=Sy^*\) for
+all \(y^*\in Y^*\), so \(T\) is weak-to-weak continuous, bounded, and
+\(S=T^*\). Finally, a linear map is weak-to-norm continuous if and only
+if it is bounded and of finite rank: continuity forces it to vanish on the
+common kernel of finitely many tests, and a bounded map into a
+finite-dimensional range has the same weak and norm continuity there.
 
-    \begin{enumerate}[label = (\roman*)]
-        \item a linear operator $T:X\to Y$ is bounded iff $T$ is weak-to-weak
-              continuous;
-
-        \item if $T:X\to Y$ is a bounded linear operator, then $T^*$ is
-              weak${}^*$-to-weak${}^*$ continuous;
-
-        \item if $S:Y^*\to X^*$ is weak${}^*$-to-weak${}^*$ continuous then
-              $S=T^*$ for some bounded linear operator $T:X\to Y$.
-
-        \item if $T:X\to Y$ is weak-to-norm continuous, then it is a finite rank
-              operator
-    \end{enumerate}
-\end{proposition}
-\begin{proof} $(i)$ See [\cite{DunfSchwLinOpsVol1}, theorem 5.3.15].
-
-    $(ii)$ Straightforward.
-
-    $(iii)$ See [\cite{FabHabBanSpTh}, exercise 3.60]
-
-    $(iv)$ See [\cite{FabHabBanSpTh}, exercise 15.3]  % chktex 15
-\end{proof}
-
-\begin{proposition} For any Banach spaces $X$ and $Y$we have isometric
-    inclusions
-    \begin{enumerate}[label = (\roman*)]
-        \item $\mathcal{K}(X,Y)\subset\mathcal{W}(X,Y)\subset\mathcal{B}(X,Y)$
-        \item $\mathcal{K}(X,Y)\subset\mathcal{CC}(X,Y)\subset\mathcal{B}(X,Y)$
-    \end{enumerate}
-\end{proposition}
-\begin{proof} The only non-trivial inclusion here is
-    $\mathcal{K}(X,Y)\hookrightarrow \mathcal{CC}(X,Y)$. See
-        [\cite{FabHabBanSpTh}, exercise 1.77].
-\end{proof}
-
-\begin{theorem}[Schauder] A bounded linear operator between Banach spaces is
-    compact iff its adjoint is compact.
+\begin{theorem}[Schauder]
+    A bounded operator is compact if and only if its adjoint is compact.
 \end{theorem}
-\begin{proof} See theorem 15.3 in~\cite{FabHabBanSpTh}
-\end{proof}
+See~\cite[Theorem 15.3]{Fabian}.
 
-\begin{theorem}[Davis, Figel, Johnson, Pelczynski] A bounded linear operator
-    $T:X\to Y$ is weakly compact iff there exists a reflexive Banach space $Z$
-    and bounded linear operators $R:X\to Z$, $Q:Z\to Y$ such that $T=QR$, that
-    is $T$ factors through a reflexive Banach space.
+\begin{theorem}[Davis-Figiel-Johnson-Pe{\l}czy\'nski]
+    A bounded operator \(T:X\to Y\) is weakly compact if and only if it factors
+    as \(T=QR\), where \(R:X\to Z\) and \(Q:Z\to Y\) are bounded and
+    \(Z\) is reflexive.
 \end{theorem}
-\begin{proof} Necessity is proved in [\cite{FabHabBanSpTh}, theorem 13.33]. The
-    converse is obvious. Indeed, since $X$ is reflexive, then $Q$ is weakly
-    compact and so does $T=QR$.
+\begin{proof}
+    The factorization is the theorem of Davis, Figiel, Johnson, and
+    Pe{\l}czy\'nski~\cite{DFJP}. For the converse, \(R(B_X)\) is contained in the
+    weakly compact ball \(\norm{R}B_Z\), and \(Q\) is weak-to-weak continuous.
+    Hence \(T(B_X)\) is contained in a weakly compact set.
 \end{proof}
 
-\begin{theorem}[Gantmacher] Let $T:X\to Y$ be a bounded linear operator between
-    Banach spaces $X$ and $Y$. Then the following are equivalent
-
-    \begin{enumerate}[label = (\roman*)]
-        \item $T$ is weakly compact;
-
-        \item $T^{**}(X^{**})\subset Y$;
-
-        \item $T^*$ is weak${}^*$-to-weak continuous;
-
-        \item $T^*$ is weakly compact.
+\begin{theorem}[Gantmacher]\label{thm:gantmacher}
+    Let \(T\in\B(X,Y)\). The following are equivalent:
+    \begin{enumerate}
+        \item \(T\) is weakly compact;
+        \item \(T^{**}(X^{**})\subseteq\iota_Y(Y)\);
+        \item \(T^*\) is continuous from \(\sigma(Y^*,Y)\) to \(\sigma(X^*,X^{**})\);
+        \item \(T^*\) is weakly compact.
     \end{enumerate}
 \end{theorem}
-\begin{proof} $(i)\implies (ii)$ It is enough to check that all elements of
-    $T^{**}(X^{**})$ are weak${}^*$-continuous.
+\begin{proof}
+    For \(\textup{(i)}\Rightarrow\textup{(ii)}\), fix \(x^{**}\in B_{X^{**}}\).
+    Goldstine's theorem gives a net \((x_\alpha)\) in \(B_X\) with
+    \(\iota_X(x_\alpha)\to x^{**}\) weak-star. A subnet of \((Tx_\alpha)\)
+    converges weakly to some \(y\in Y\) by relative weak compactness.
+    Since \(T^{**}\) is weak-star-to-weak-star continuous and
+    \(T^{**}\iota_X=\iota_Y T\), comparison of the weak-star limits gives
+    \(T^{**}x^{**}=\iota_Y y\). Scaling proves (ii).
 
-    $(ii)\implies (iii)$ Straightforward.
+    For \(\textup{(ii)}\Rightarrow\textup{(iii)}\), if
+    \(T^{**}x^{**}=\iota_Y y\), then
+    \(x^{**}(T^*y^*)=y^*(y)\), a weak-star continuous function of \(y^*\).
+    For \(\textup{(iii)}\Rightarrow\textup{(iv)}\), \(T^*(B_{Y^*})\) is a
+    continuous image of the weak-star compact ball \(B_{Y^*}\) and is
+    therefore weakly compact.
 
-    $(iii)\implies (iv)$ By Davis-Jhonson-Figel-Pelczynski theorem $T$ factors
-    through a reflexive space. Clearly, so does $T^*$.
-
-
+    Finally, suppose (iv) holds. Applying \(\textup{(i)}\Rightarrow\textup{(ii)}\)
+    to \(T^*\) gives \(T^{***}(Y^{***})\subseteq\iota_{X^*}(X^*)\).
+    If \(y^{***}\) annihilates \(\iota_Y(Y)\), then \(T^{***}y^{***}\)
+    annihilates \(\iota_X(X)\), since \(T^{**}\iota_X=\iota_Y T\). An element
+    of \(\iota_{X^*}(X^*)\) annihilating \(\iota_X(X)\) is zero.
+    Thus \(T^{**}(X^{**})\) is annihilated by every such \(y^{***}\), and
+    Hahn-Banach gives (ii) because \(\iota_Y(Y)\) is norm closed.
+    By Banach-Alaoglu, \(T^{**}(B_{X^{**}})\) is weak-star compact.
+    With (ii), this is a compact set for the weak topology transported
+    from \(Y\) to \(\iota_Y(Y)\), and it contains \(\iota_Y T(B_X)\).
+    This proves (i).
 \end{proof}
 
 \section{The Dunford-Pettis property}
 
 \begin{definition}
-    We say that a Banach space $X$ has the Dunford-Pettis property if
-    $\mathcal{W}(X,Y)\subset \mathcal{CC}(X,Y)$ for any Banach space $Y$.
+    A Banach space \(X\) has the \emph{Dunford-Pettis property} \(\DPP \) if
+    \(\W(X,Y)\subseteq\CC(X,Y)\) for every Banach space \(Y\).
 \end{definition}
 
-Directly from definition it follows that the square of any weakly compact
-operator on a Banach space with Dunford-Pettis property is necessarily compact.
-If $X$ is reflexive Banach space, then $1_X$ is weakly compact. Therefore $X$
-has the  Dunford-Pettis property iff $1_X$ is compact. The latter is possible
-only for finite dimensional $X$. In other words, for infinite dimensional
-reflexive Banach space $X$ the operator $1_X$ provides an example of weakly
-compact but not completely continuous operator.
+If \(S:X\to Y\) and \(T:Y\to Z\) are weakly compact and \(Y\) has
+\(\DPP \), then \(TS\) is compact: \(T\) takes the weak closure of \(S(B_X)\)
+to a norm-compact set. In particular, the square of a weakly compact
+operator on a space with \(\DPP \) is compact. A reflexive space has
+\(\DPP \) exactly when it is finite-dimensional, since its identity is
+weakly compact and is compact only in finite dimension. Thus the
+identity on an infinite-dimensional reflexive space is weakly compact
+but not completely continuous.
 
-\begin{theorem} A Banach space $X$ has the Dunford-Pettis property iff for any
-    weakly null sequences ${(x_n)}_{n\in\mathbb{N}}\subset X$,
-    ${(x_n^*)}_{n\in\mathbb{N}}\subset X^*$ holds $\lim_n x_n^*(x_n)=0$.
+\begin{theorem}[Diagonal criterion]\label{thm:diagonal}
+    A Banach space \(X\) has \(\DPP \) if and only if
+    \[
+        x_n^*(x_n)\longrightarrow 0
+    \]
+    whenever \((x_n)\subset X\) and \((x_n^*)\subset X^*\) are both weakly null.
+    In the dual, the topology is \(\sigma(X^*,X^{**})\), not \(\sigma(X^*,X)\).
 \end{theorem}
-\begin{proof} Let $Y$ be a Banach space and $T:X\to Y$ a weakly compact
-    operator. Let us suppose that $T$ is not Dunford-Pettis. Then there is
-    weakly null sequence ${(x_n)}_{n\in\mathbb{N}}$ in $X$ such that for some
-    $\delta>0$ holds $\Vert T(x_n)\Vert\geq \delta$ for all $n\in\mathbb{N}$.
-    Pick ${(y_n^*)}_{n\in\mathbb{N}}\subset Y^*$ such that $y^*(T(x_n))=\Vert
-        T(x_n)\Vert$ and $\Vert y_n\Vert=1$ for all $n\in\mathbb{N}$. By
-    Gantmacher’s theorem $T^*$ is weakly compact hence $T^*(B_{Y^*})$ is a
-    relatively weakly compact subset of $X^*$. By the Eberlein-Smulian theorem
-    the sequence $T^*(y_n^*)\subset T^*(B_{Y^*})$ can be assumed weakly
-    convergent to some $x^*\in X^*$. Then ${(T^*(y_n^*)-x^*)}_{n\in\mathbb{N}}$
-    is weakly null. Therefore, the Dunford-Pettis property of $X$ gives that
-    $$
-        (T^*(y_n^*)-x^*)(x_n)\to_n 0
-    $$
-    when $n\to\infty$. Note that $x^*(x_n)\to_n 0$ since
-    ${(x_n)}_{n\in\mathbb{N}}$ is weakly null. Therefore $\Vert
-        T(x_n)\Vert=T^*(y_n)(x_n)\to_n 0$. Contradiction.
+\begin{proof}
+    Assume the diagonal condition and let \(T:X\to Y\) be weakly compact.
+    If some weakly null sequence \((x_n)\) fails to satisfy
+    \(\norm{Tx_n}\to 0\), pass to a subsequence with
+    \(\norm{Tx_n}\geq\delta>0\). Choose \(y_n^*\in B_{Y^*}\) with
+    \(y_n^*(Tx_n)=\norm{Tx_n}\). By Theorems~\ref{thm:gantmacher}
+    and~\ref{thm:es}, after passing to a further subsequence \(T^*y_n^*\)
+    converges weakly to a functional \(x^*\in X^*\). Now
+    \[
+        \norm{Tx_n}=(T^*y_n^*-x^*)(x_n)+x^*(x_n)\longrightarrow 0.
+    \]
+    The diagonal condition applies to the first term, and weak convergence
+    of \(x_n\) handles the second. This contradiction proves \(\DPP \).
 
-    For the converse, let ${(x_n)}_{n\in\mathbb{N}}\subset X$ and
-    ${(x_n^*)}_{n\in\mathbb{N}}\subset X^*$ be weakly null sequences. Consider
-    the operator
-    $$
-        T:X \to c_0: x\mapsto {(x_n^*(x))}_{n\in\mathbb{N}}
-    $$
-    The adjoint operator $T^*$ of $T$ satisfies $T^*(e_k)=x_k^*$ for all
-    $k\in\mathbb{N}$, where ${(e_k)}_{k\in\mathbb{N}}$ denotes the canonical
-    basis of $\ell_1$. This implies that $T^*(B_{\ell_1})$ is contained in the
-    convex hull of the weakly null sequence ${(x_n^*)}_{n\in\mathbb{N}}$.
-    Therefore $T^*$ is weakly compact, hence by Gantmacher’s theorem so is $T$.
-    As $T$ is weakly compact, $T$ is also Dunford-Pettis by the hypothesis.
-    Therefore ${(T(x_n))}_{n\in\mathbb{N}}$ is norm null sequence. Since
-    $$
-        |x_n^*(x_n)|\leq\max_k |x_k^*(x_n)|=\Vert T(x_n)\Vert
-    $$
-    then ${(x_n^*(x_n))}_{n\in\mathbb{N}}$ is norm null sequence too.
+    Conversely, suppose \(X\) has \(\DPP \). For weakly null sequences
+    \((x_n)\subset X\) and \((x_n^*)\subset X^*\), define
+    \(T:X\to c_0\) by \(Tx={(x_k^*(x))}_{k\geq 1}\). Weak nullity gives
+    \(Tx\in c_0\), and uniform boundedness gives \(\sup_k\norm{x_k^*}<\infty \),
+    so \(T\) is bounded. Its second adjoint satisfies
+    \[
+        T^{**}x^{**}={(x^{**}(x_k^*))}_{k\geq 1}
+        \qquad\big({(c_0)}^{**}=\ell_\infty\big).
+    \]
+    This sequence lies in \(c_0\) by weak nullity of \((x_k^*)\)
+    in \(X^*\). Thus \(T\) is weakly compact by
+    Theorem~\ref{thm:gantmacher}. It is therefore completely continuous, and
+    \(\abs{x_n^*(x_n)}\leq \norm{Tx_n}\to 0\).
 \end{proof}
 
-Any Banach space $X$ with the Schur property (that is any weakly null sequence
-is norm null sequence) has the Dunford-Pettis property. Indeed, let
-${(x_n)}_{n\in\mathbb{N}}\subset X$ and ${(x_n^*)}_{n\in\mathbb{N}}\subset X^*$
-be weakly null sequences. Since ${(x_n^*)}_{n\in\mathbb{N}}$ is weakly null it
-is norm bounded by some constant $C$. The Schur property of $X$ gives that
-${(x_n)}_{n\in\mathbb{N}}$ is norm null, so $|x_n^*(x_n)|\leq C\Vert
-    x_n\Vert\to_n 0$. In particular $\ell_1$ has the Dunford-Pettis property.
+\begin{proposition}\label{prop:permanence}
+    The following implications hold:
+    \begin{enumerate}
+        \item if \(X\) has the Schur property, then \(X\) has \(\DPP \);
+        \item if \(X^*\) has \(\DPP \), then \(X\) has \(\DPP \);
+        \item if \(X\) has \(\DPP \), so does every complemented subspace of \(X\).
+    \end{enumerate}
+\end{proposition}
+\begin{proof}
+    For (i), the Schur property says that every weakly null sequence is
+    norm null, and every bounded operator preserves norm convergence.
+    For (ii), if \(x_n\to 0\) weakly in \(X\), then
+    \(\iota_X(x_n)\to 0\) weakly in \(X^{**}\). Apply the diagonal criterion
+    in \(X^*\) to the pair \((x_n^*,\iota_X(x_n))\).
+    For (iii), let \(P:X\to Y\) be a bounded projection onto the complemented
+    subspace \(Y\). If \((y_n)\) is weakly null in \(Y\) and \((y_n^*)\) is
+    weakly null in \(Y^*\), then \((y_n)\) is weakly null in \(X\) and
+    \((P^*y_n^*)\) is weakly null in \(X^*\). Thus
+    \(y_n^*(y_n)=(P^*y_n^*)(y_n)\to 0\).
+\end{proof}
 
-\begin{example} Consider operator $T:L_1([0,1])\to
-        C([0,1]):x\mapsto\left(t\mapsto\int_0^t x(s)ds\right)$. One can show
-    that for the sequence
-    $x_n(t)=2n(\chi_{[1/2-1/n,1/2]}-\chi_{[1/2,1/2+1/n]})$ the sequence
-    $T(x_n)$ has no weakly convergent subsequence. So $T$ is not weakly
-    compact. Using Arzela-Ascoli criterion of compactness in $C([0,1])$ and
-    Dunford-Pettis criterion of weak compactness in $L_1([0,1])$ it is
-    routine to check that $T$ is completely continuous.
+\begin{example}[Why weak-star nullity does not suffice]
+    The space \(\ell_1\) has the Schur property, and \(c_0\) has \(\DPP \)
+    because its dual is \(\ell_1\). Yet the unit vectors \(e_n\) are weakly
+    null in \(c_0\), and the coordinate functionals \(e_n^*\) are weak-star
+    null in \({(c_0)}^*\), while \(e_n^*(e_n)=1\) for all \(n\).
+    The \(e_n^*\) are not weakly null: the constant sequence \(1\)
+    in \({(c_0)}^{**}=\ell_\infty \) evaluates to \(1\) on every \(e_n^*\).
+    Also, \(c_0\) does not have the Schur property.
 \end{example}
 
-\begin{proposition} If $X^*$ has the Dunford-Pettis property, then so does $X$.
+\begin{example}[Completely continuous but not weakly compact]
+    Consider \(T:L_1[0,1]\to C[0,1]\), defined by
+    \((Tf)(t)=\int_0^t f(s)\,ds\).
+    If \(W\subset L_1[0,1]\) is weakly compact, then \(T(W)\) is
+    uniformly bounded and, by Theorem~\ref{thm:dp-criterion}, equicontinuous:
+    \[
+        \abs{(Tf)(t)-(Tf)(s)}
+           \leq \int_{\min(s,t)}^{\max(s,t)} \abs{f(u)}\,du
+           \qquad(f\in W).
+    \]
+    Arzel\`a-Ascoli yields relative norm compactness. Furthermore \(T(W)\)
+    is weakly compact, hence norm closed, so it is norm compact.
+
+    For \(n\geq 2\), let
+    \[
+        f_n=n\bigl(\ind_{[1/2-1/n,\,1/2]}-\ind_{[1/2,\,1/2+1/n]}\bigr).
+    \]
+    Then \(\norm{f_n}_1=2\). The functions \(Tf_n\) converge pointwise
+    to the function equal to \(1\) at \(1/2\) and \(0\) elsewhere. This
+    limit is discontinuous. Since point evaluations are continuous linear
+    functionals on \(C[0,1]\), no subsequence of \((Tf_n)\) can converge
+    weakly in \(C[0,1]\). Theorem~\ref{thm:es} now rules out weak
+    compactness of \(T\).
+\end{example}
+
+\subsection{Continuous functions and integrable functions}
+
+\begin{theorem}[Grothendieck]
+    For every compact Hausdorff space \(K\), the space \(C(K)\) has \(\DPP \).
+\end{theorem}
+\begin{proof}
+    Let \((f_n)\subset C(K)\) and \((\mu_n)\subset M(K)\) be weakly null.
+    Put \(M=\sup_n\norm{f_n}_\infty<\infty \). Point evaluation gives
+    \(f_n(t)\to 0\) for every \(t\in K\). Define a common finite positive
+    regular measure by
+    \[
+        \lambda=\sum_{n\geq 1}\frac{2^{-n}}{1+\norm{\mu_n}}\,\abs{\mu_n}.
+    \]
+    Each \(\mu_n\) is absolutely continuous with respect to \(\lambda \).
+    Write \(\mu_n=g_n\lambda \) using Radon-Nikodym. The map
+    \(L_1(\lambda)\to M(K)\), \(g\mapsto g\lambda \), is an isometry, and
+    the measures \(g\lambda \) are regular by absolute continuity and
+    regularity of \(\lambda \). Hahn-Banach extends every functional on the range to \(M(K)\).
+    Consequently \(g_n\to 0\) weakly in \(L_1(\lambda)\). In particular
+    \(\sup_n\norm{g_n}_1<\infty \), and the family \( \{g_n:n\geq 1\} \) is
+    equi-integrable by Theorem~\ref{thm:dp-criterion}.
+
+    For each \(\eta>0\) set \(E_n=\{t:\abs{f_n(t)}>\eta \} \).
+    Since \(\lambda \) is finite and \(f_n\to 0\) pointwise,
+    \(\lambda(E_n)\to 0\) by dominated convergence. Thus
+    \[
+        \abs{\mu_n(f_n)}
+           \leq \eta\sup_k\norm{g_k}_1
+                  +M\int_{E_n}\abs{g_n}\,d\lambda .
+    \]
+    The second term tends to zero by equi-integrability. Letting
+    \(\eta\downarrow 0\) proves the diagonal condition.
+\end{proof}
+For the classical result, see Grothendieck's original paper~\cite{Grothendieck}.
+
+\begin{proposition}
+    For any measure space \((\Omega,\mu)\), the space \(L_1(\Omega,\mu)\)
+    has \(\DPP \).
 \end{proposition}
-\begin{proof} Let ${(x_n)}_{n\in\mathbb{N}}\subset X$ and
-    ${(x_n^*)}_{n\in\mathbb{N}}\subset X^*$ be weakly null sequences. Take
-    arbitrary $x^{***}\in X^{***}$, then since ${(x_n)}_{n\in\mathbb{N}}$ is
-    weakly null, then $x^{***}(\iota_X(x_n))=\iota_X^*(x^{***})(x_n)\to_n 0$.
-    Therefore ${(\iota_X(x_n))}_{n\in\mathbb{N}}\subset X^{**}$ is weakly null
-    sequence. Since $X^*$ has the Dunford-Pettis property, then
-    $x_n^*(x_n)=\iota_X(x_n)(x_n^*)\to_n 0$. Therefore $X$ has the
-    Dunford-Pettis property.
+\begin{proof}
+    In the \(\sigma \)-finite case, \({L_1(\mu)}^*=L_\infty(\mu)\), and the
+    commutative Gelfand representation identifies \(L_\infty(\mu)\)
+    isometrically with \(C(K)\) for a compact Hausdorff space \(K\) (the zero
+    space is immediate). The preceding theorem and
+    Proposition~\ref{prop:permanence} (ii) give \(\DPP \).
+
+    For an arbitrary measure space, let \((f_n)\subset L_1(\mu)\) and
+    \((\varphi_n)\subset {L_1(\mu)}^*\) be weakly null. The \(f_n\) are supported
+    up to null sets on a common \(\sigma \)-finite measurable set \(E\):
+    take the union of the finite-measure sets \( \{\abs{f_n}>1/k\} \) over
+    \(n,k\geq 1\). Let \(J:L_1(E,\mu|_E)\to L_1(\mu)\) be extension by zero.
+    Restriction to \(E\) is bounded, so \((f_n|_E)\) is weakly null, and
+    \((J^*\varphi_n)\) is also weakly null because \(J^*\) is bounded.
+    The \(\sigma \)-finite case gives
+    \((J^*\varphi_n)(f_n|_E)=\varphi_n(f_n)\to 0\).
 \end{proof}
 
-\begin{proposition} The Dunford-Pettis property is inherited by complemented
-    subspaces of Banach spaces.
-\end{proposition}
-\begin{proof} Let $Y$ be a complemented subspace of $X$ with bounded linear
-    projection $P:X\to Y$. Let ${(y_n)}_{n\in\mathbb{N}}\subset Y$ and
-    ${(y_n^*)}_{n\in\mathbb{N}}\subset Y^*$ be weakly null sequences. Then
-    ${(y_n)}_{n\in\mathbb{N}}$ is a weakly null in $X$. Since $P^*$ is bounded,
-    then it is weak-to-weak continuous, so from assumption
-    ${(P^*(y_n))}_{n\in\mathbb{N}}$ is weakly null in $X^*$. Since $X$ has the
-    Dunford-Pettis property, then
-    $$
-        y_n^*(y_n)=y_n^*(P(y_n))=P^*(y_n^*)(y_n)\to_n 0
-    $$
-    Therefore $Y$ has the Dunford-Pettis property.
-\end{proof}
+\begin{thebibliography}{9}
 
-Proving a certain Banach space has the Dunford-Pettis property is always a
-challenge. Most proofs require understanding of weakly null sequences of dual
-spaces. It is known since the times of Grothendieck that $L_1$ spaces and
-$C(K)$-spaces have the Dunford-Pettis property.
+    \bibitem{AlbiacKalton}
+    F. Albiac and N. J. Kalton,
+    \emph{Topics in Banach Space Theory},
+    Graduate Texts in Mathematics, vol.~233, Springer, 2006.
 
-\newpage
-\begin{thebibliography}{999}
-    \bibitem{FabHabBanSpTh}
-    \textit{Fabian M., Habala P.} Banach space theory. Springer, 2011.
-    \bibitem{KalAlbTopicsBanSpTh}
-    \textit{Albiac F., Kalton N. J.} Topics in Banach space theory. Springer,
-    2006, vol 233.
-    \bibitem{DunfSchwLinOpsVol1}
-    \textit{Dunford N. Schwartz J.T.} Linear operators. Wiley-interscience New
-    York, 1971, vol 1.
+    \bibitem{DFJP}
+    W. J. Davis, T. Figiel, W. B. Johnson, and A. Pe{\l}czy\'nski,
+    \href{https://doi.org/10.1016/0022-1236(74)90044-5}{Factoring weakly compact operators},
+    \emph{J. Funct. Anal.} \textbf{17} (1974), 311--327.
+
+    \bibitem{DunfordPettis}
+    N. Dunford and B. J. Pettis,
+    \href{https://doi.org/10.1090/S0002-9947-1940-0002020-4}{Linear operations on summable functions},
+    \emph{Trans. Amer. Math. Soc.} \textbf{47} (1940), 323--392.
+
+    \bibitem{Fabian}
+    M. Fabian, P. Habala, P. H\'ajek, V. Montesinos, and V. Zizler,
+    \emph{Banach Space Theory: The Basis for Linear and Nonlinear Analysis},
+    Springer, 2011.
+
+    \bibitem{Grothendieck}
+    A. Grothendieck,
+    \href{https://doi.org/10.4153/CJM-1953-017-4}{Sur les applications lin\'eaires
+    faiblement compactes d'espaces du type \(C(K)\)},
+    \emph{Canad. J. Math.} \textbf{5} (1953), 129--173.
+
 \end{thebibliography}
 \end{document}
